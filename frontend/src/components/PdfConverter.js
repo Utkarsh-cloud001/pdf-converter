@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
-import { Download, FileText, Eye, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { Download, FileText, Eye, Loader2, CheckCircle, AlertCircle, LogOut, LogIn, History } from 'lucide-react';
 
 const PdfConverter = () => {
+  const { user, token, logout } = useAuth();
+
   const [formData, setFormData] = useState({
     filename: 'document',
     text: `Welcome to our Text to PDF Converter!
@@ -57,6 +61,7 @@ Thank you for using our converter!`,
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
         },
         body: JSON.stringify(formData)
       });
@@ -95,6 +100,68 @@ Thank you for using our converter!`,
     <div className="min-h-screen bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 p-4">
       <div className="max-w-4xl mx-auto">
         <div className="bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl p-8 border border-white/20">
+          {/* User Header */}
+          <div className="flex items-center justify-between mb-6 p-4 bg-blue-50 rounded-xl">
+            {user && token ? (
+              <>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                    <span className="text-white font-semibold text-lg">
+                      {user.username.charAt(0).toUpperCase()}
+                    </span>
+                  </div>
+                  <div>
+                    <p className="font-semibold text-gray-800">Welcome back, {user.username}!</p>
+                    <p className="text-sm text-gray-600">{user.email}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <Link
+                    to="/history"
+                    className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+                  >
+                    <History className="w-4 h-4" />
+                    History
+                  </Link>
+                  <button
+                    onClick={logout}
+                    className="flex items-center gap-2 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    Logout
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
+                    <FileText className="w-5 h-5 text-gray-600" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-gray-800">Welcome, Guest!</p>
+                    <p className="text-sm text-gray-600">Sign in to save your conversion history</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <Link
+                    to="/login"
+                    className="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
+                  >
+                    <LogIn className="w-4 h-4" />
+                    Login
+                  </Link>
+                  <Link
+                    to="/register"
+                    className="flex items-center gap-2 px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors"
+                  >
+                    Sign Up
+                  </Link>
+                </div>
+              </>
+            )}
+          </div>
+
           {/* Header */}
           <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-3 mb-4">

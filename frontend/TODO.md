@@ -1,25 +1,24 @@
-# PDF Converter Project Completion TODO
+# PDF Converter Auth and History Implementation TODO
 
-## Tailwind CSS Setup
-- [x] Add @tailwind directives to src/index.css
-- [x] Create tailwind.config.js
-- [x] Create postcss.config.js
-- [x] Optional: Clean up unused styles in src/App.css
+## Backend Setup
+- [x] Install backend dependencies (mongoose, bcryptjs, jsonwebtoken)
+- [x] Install frontend dependencies (react-router-dom)
+- [x] Create backend/.env with MONGO_URI and JWT_SECRET
+- [x] Create backend/models/User.js
+- [x] Create backend/models/History.js
+- [x] Create backend/middleware/auth.js
+- [x] Update backend/server.js: add DB connection, auth routes, protect PDF endpoint, save history
 
-## Installation and Running
-- [x] Install backend dependencies (npm install in backend/)
-- [x] Install frontend dependencies (npm install in frontend/)
-- [x] Start backend server (npm run dev in backend/)
-- [x] Start frontend server (npm start in frontend/)
+## Frontend Setup
+- [x] Create src/context/AuthContext.js
+- [x] Create src/components/Login.js
+- [x] Create src/components/Register.js
+- [x] Create src/components/History.js
+- [x] Update src/App.js for routing
+- [x] Update src/components/PdfConverter.js for auth integration
 
 ## Testing
-- [ ] Open frontend in browser (http://localhost:3000)
-- [ ] Test PDF generation with sample text
-- [ ] Verify download and PDF content
-- [ ] Check preview functionality
-- [ ] Test different options (font size, page size, etc.)
-
-## Final Checks
-- [ ] Ensure no console errors
-- [ ] Verify API calls work (backend on :5000)
-- [ ] Confirm styling is applied correctly
+- [ ] Test register/login flow
+- [ ] Test PDF generation with auth and history saving
+- [ ] Test history display
+- [ ] Verify no breaking changes
